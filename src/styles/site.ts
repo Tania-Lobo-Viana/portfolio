@@ -1,0 +1,6 @@
+import '@fontsource/instrument-serif/latin-400.css'
+import '@fontsource/instrument-serif/latin-400-italic.css'
+import '@fontsource-variable/manrope/wght.css'
+import './main.css'
+import './case-studies.css'
+import './motion.css'

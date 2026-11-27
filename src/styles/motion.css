@@ -1,0 +1,111 @@
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --feedback-time: 180ms;
+}
+
+.site-header {
+  transition: background-color 240ms var(--ease-out), border-color 240ms var(--ease-out);
+}
+.site-header[data-scrolled="true"] {
+  background-color: #f9f6f0;
+  border-bottom-color: #cfc1b6;
+}
+.brand .monogram, .menu-toggle {
+  transition: color var(--feedback-time) ease, background-color var(--feedback-time) ease, border-color var(--feedback-time) ease;
+}
+.menu-toggle[aria-expanded="true"] { background: var(--wash); border-color: var(--sand); }
+
+.site-nav a:not(.nav-contact) { position: relative; }
+.site-nav a[aria-current="location"] { color: var(--wine); }
+.site-nav a:not(.nav-contact)::after {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 4px;
+  height: 1px;
+  background-color: currentColor;
+  content: "";
+  opacity: 0;
+  transform: scaleX(0.55);
+  transform-origin: left;
+  transition: opacity var(--feedback-time) ease, transform var(--feedback-time) var(--ease-out);
+}
+.site-nav a[aria-current="location"]::after { opacity: 1; transform: scaleX(1); }
+.site-nav .nav-contact[aria-current="location"] { background-color: var(--wash); border-color: var(--wine); }
+.site-nav .nav-contact[aria-current="location"]:hover { background: var(--wine); color: var(--ivory); }
+
+.button-fill, .text-link, .resource-links a, .case-contents a {
+  transition: background-color var(--feedback-time) ease, color var(--feedback-time) ease;
+}
+:is(.button-fill, .text-link, .resource-links a, .nav-contact) svg {
+  flex: none;
+  transition: transform 260ms var(--ease-out);
+}
+.button-fill:active { background: var(--deep); }
+.text-link:active, .resource-links a:active { text-decoration-thickness: 2px; }
+.hero-actions:focus-within { opacity: 1 !important; transform: none !important; }
+
+.editorial-section:focus-visible, .case-prose > section:focus-visible { outline: none; }
+.editorial-section:focus-visible .section-grid > header > h2,
+.case-prose > section:focus-visible > h2 {
+  outline: var(--focus);
+  outline-offset: 4px;
+}
+
+.case-cover-image, .project-image { overflow: hidden; align-self: start; }
+
+@media (hover: hover) and (pointer: fine) {
+  .brand:hover .monogram { background-color: var(--wine); color: var(--ivory); }
+  .site-nav a:not(.nav-contact):hover { text-decoration: none; }
+  .site-nav a:not(.nav-contact):hover::after { opacity: 1; transform: scaleX(1); }
+  .resource-links a:hover { text-decoration-thickness: 2px; }
+  :is(.button-fill, .text-link, .resource-links a, .nav-contact):hover svg { transform: translate(2px, -1px); }
+  :is(.button-fill, .resource-links a)[href^="#"]:hover svg { transform: translateY(2px); }
+  .case-back:hover svg { transform: translateX(-3px); }
+  .footer .text-link:hover svg { transform: translateY(-2px); }
+}
+
+@media (max-width: 760px) {
+  .site-nav a:not(.nav-contact)::after {
+    inset-inline: auto 0;
+    top: calc(50% - 1px);
+    bottom: auto;
+    width: 1rem;
+    height: 2px;
+  }
+  .site-nav a:not(.nav-contact) { padding-inline-end: 1.75rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal="project"][data-revealed] > article,
+  [data-reveal="timeline"][data-revealed] > :is(p, div) {
+    animation: enter-viewport 360ms var(--ease-out) backwards;
+  }
+  [data-reveal="timeline"][data-revealed] > :is(p, div) { animation-duration: 300ms; }
+  [data-reveal]:focus-within > :is(article, p, div) { animation: none; }
+  [data-case-enter] { animation: enter-viewport 300ms var(--ease-out) backwards; }
+
+  @keyframes enter-viewport {
+    from { opacity: 0.82; transform: translateY(7px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+}
+
+@media (prefers-reduced-motion: no-preference) and (max-width: 760px) {
+  .site-nav[data-open="true"]:not(:focus-within) { animation: open-menu 180ms var(--ease-out) backwards; }
+  @keyframes open-menu {
+    from { opacity: 0.84; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .case-cover ul, :is(.case-cover-image, .project-image) img { transition: transform 420ms var(--ease-out); }
+  .case-cover:hover ul { transform: translateY(-3px); }
+  :is(.case-cover-image, .project-image):hover img { transform: scale(1.025); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero :is(.hero-label, h1, .hero-description, .hero-actions, .hero-art),
+  :is(.button-fill, .text-link, .resource-links a, .nav-contact):hover svg { opacity: 1 !important; transform: none !important; }
+}
