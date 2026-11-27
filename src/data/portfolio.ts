@@ -120,7 +120,7 @@ export const portfolio: Portfolio = {
   about: {
     statement: 'Software, infraestrutura e pesquisa aplicada.',
     paragraphs: [
-      'Desde 2018, atuo como técnica de laboratório na área de Informática no IFPA, em Tucuruí. Minha trajetória reúne experiência em suporte de TI, infraestrutura e desenvolvimento de software.',
+      'Desde abril de 2018, atuo como técnica de laboratório na área de Informática no IFPA, em Tucuruí. Minha trajetória reúne experiência em suporte de TI, infraestrutura e desenvolvimento de software.',
       'Sou mestranda em Computação Aplicada na UFPA. Na pesquisa, estudo acessibilidade digital e tecnologia assistiva, com atenção a como estudantes com deficiência visual interagem com recursos didáticos digitais.',
     ],
   },
@@ -132,6 +132,9 @@ export const portfolio: Portfolio = {
       status: 'Pesquisa',
       description: 'Aplicativo de mestrado para o ensino dos sistemas sanguíneos ABO e Rh a estudantes com deficiência visual. O protótipo é funcional e a avaliação está em desenvolvimento.',
       tags: ['Flutter', 'Dart', 'SQLite'],
+      links: [
+        { label: 'Revisão sistemática no SBIE 2025', url: 'https://sol.sbc.org.br/index.php/sbie/article/view/38456' },
+      ],
       caseStudy: {
         lead: 'Um aplicativo educacional para estudar compatibilidade sanguínea e herança genética com recursos acessíveis a estudantes com deficiência visual.',
         context: 'Mestrado profissional em Computação Aplicada · UFPA',
@@ -183,7 +186,10 @@ export const portfolio: Portfolio = {
           {
             id: 'pesquisa-associada',
             title: 'Pesquisa associada',
-            paragraphs: ['O Genética na Veia é meu projeto principal no mestrado profissional em Computação Aplicada na UFPA. A pesquisa investiga o uso de recursos digitais acessíveis no ensino dos sistemas sanguíneos a estudantes com deficiência visual.'],
+            paragraphs: [
+              'O Genética na Veia é meu projeto principal no mestrado profissional em Computação Aplicada na UFPA. A pesquisa investiga o uso de recursos digitais acessíveis no ensino dos sistemas sanguíneos a estudantes com deficiência visual.',
+              'A revisão sistemática que publiquei com coautores no SBIE 2025 mapeia métodos e tecnologias assistivas para o ensino de Biologia e discute a escassez de recursos voltados ao estudo de tipos sanguíneos.',
+            ],
           },
           {
             id: 'avaliacao',
@@ -258,13 +264,13 @@ export const portfolio: Portfolio = {
       id: 'ifpa-tecnica-de-laboratorio',
       title: 'Técnica de laboratório na área de Informática',
       organization: 'IFPA — Tucuruí',
-      period: 'Desde 2018',
+      period: 'Desde abril de 2018',
     },
     {
       id: 'ufra-estagio-administrativo',
       title: 'Estagiária no setor administrativo',
       organization: 'UFRA — Paragominas',
-      period: 'Janeiro de 2013 a fevereiro de 2014',
+      period: 'Março de 2013 a fevereiro de 2014',
       description: 'Setor administrativo da Coordenação do curso de Engenharia Agronômica.',
     },
   ],
@@ -274,7 +280,7 @@ export const portfolio: Portfolio = {
       title: 'Computação Aplicada',
       organization: 'UFPA — Tucuruí',
       type: 'Mestrado profissional',
-      period: 'Em andamento',
+      period: 'Desde 2025 · em andamento',
     },
     {
       id: 'iguacu-seguranca-de-redes',
@@ -293,23 +299,48 @@ export const portfolio: Portfolio = {
       title: 'Redes de Computadores',
       organization: 'IFPA — Tucuruí',
       type: 'Curso superior de tecnologia',
+      period: '2019 a 2024',
     },
     {
       id: 'ufra-engenharia-agronomica',
       title: 'Engenharia Agronômica',
       organization: 'UFRA — Paragominas',
       type: 'Bacharelado',
+      period: '2014 a 2019',
     },
     {
       id: 'ifpa-informatica',
       title: 'Informática',
       organization: 'IFPA — Paragominas',
       type: 'Formação técnica',
+      period: '2015 a 2017',
     },
   ],
   research: {
     description: 'Minha pesquisa em Computação Aplicada envolve o desenvolvimento de recursos didáticos acessíveis. No Genética na Veia, o foco é o ensino dos grupos sanguíneos ABO e do fator Rh a estudantes com deficiência visual.',
-    publications: [],
+    publications: [
+      {
+        id: 'revisao-sistematica-ensino-biologia-2025',
+        title: 'Metodologias e tecnologias assistivas no ensino de biologia para deficientes visuais: uma revisão sistemática de literatura',
+        authors: ['Tânia Lobo Viana', 'Heleno Fülber', 'Bruno Merlin', 'Uilisses Viana da Silva', 'Viviane Almeida dos Santos'],
+        event: 'Anais do XXXVI Simpósio Brasileiro de Informática na Educação (SBIE 2025)',
+        type: 'Artigo em anais',
+        year: 2025,
+        abstract: 'A revisão mapeia estratégias e tecnologias assistivas para o ensino de Biologia a estudantes com deficiência visual. O trabalho analisa materiais táteis e recursos digitais e identifica uma lacuna no ensino de tipos sanguíneos.',
+        doi: '10.5753/sbie.2025.12565',
+        url: 'https://sol.sbc.org.br/index.php/sbie/article/view/38456',
+      },
+      {
+        id: 'estudo-comparativo-softwares-assistivos-2021',
+        title: 'Estudo comparativo de softwares assistivos para deficientes visuais: Um estudo de caso em uma escola de ensino técnico',
+        authors: ['Lilian Coelho de Freitas', 'Betânia Lobo Viana', 'Geise Pantoja Moraes', 'Tânia Lobo Viana'],
+        event: 'Brazilian Journal of Development',
+        type: 'Artigo em periódico',
+        year: 2021,
+        abstract: 'Estudo de caso com estudantes do IFPA, campus Tucuruí, sobre o uso de softwares assistivos para inclusão digital. A pesquisa compara a experiência de uso em tarefas como navegar na internet e manipular textos.',
+        doi: '10.34117/bjdv7n12-231',
+      },
+    ],
   },
   certifications: [],
   skills: [
@@ -319,7 +350,11 @@ export const portfolio: Portfolio = {
     { title: 'Infraestrutura', topics: ['Suporte de TI', 'Manutenção de computadores', 'Redes e segurança de redes'] },
   ],
   contact: {
-    // Preencher com endereço de e-mail e URLs confirmadas antes de publicar.
+    linkedin: 'https://br.linkedin.com/in/t%C3%A2nia-lobo-viana-4a0b8597',
+    other: [
+      { label: 'ORCID', url: 'https://orcid.org/0000-0002-7571-9568' },
+      { label: 'Perfil institucional no IFPA', url: 'https://integra.ifpa.edu.br/p/tania-lobo-viana' },
+    ],
   },
 }
 
