@@ -32,6 +32,7 @@ Os testes abrem o mesmo `dist/` na raiz e em um subdiretório. O workflow instal
 ## Editar conteúdo e aparência
 
 - `src/data/portfolio.ts` reúne apresentação, projetos, laboratório, estudos de caso, experiência, formação, pesquisa, publicações, cursos, competências e canais de contato.
+- `src/data/formacao-complementar.ts` contém os registros de cursos e de atuação acadêmica, agrupados por área ou tipo de atividade.
 - `src/components/` contém a navegação, a estrutura editorial, as listas de projetos e as listas de registros.
 - `src/sections/` e `src/App.tsx` montam a página e definem a ordem das seções.
 - `src/styles/main.css` define cores, tipografia, espaçamento e padrões responsivos.
@@ -47,7 +48,8 @@ Complete registros pendentes em `drafts` e mova os que estiverem prontos para a 
 - **Projetos e estudos de caso.** Use `status` quando houver confirmação de que o trabalho está concluído, em desenvolvimento, em pesquisa ou planejado. Cadastre casos autorizados em `infrastructure.cases`. Imagens podem ficar em `public/projetos/`. Informe o caminho relativo em `image.src`, além de `alt`, `width` e `height`.
 - **Experiência e formação.** Use `period` para datas confirmadas e `type` para indicar o nível acadêmico.
 - **Publicações.** Cadastre os registros em `research.publications`. O tipo `Publication` aceita título, autores, evento, ano, resumo, DOI e URL. Informe o identificador no campo `doi`, por exemplo no formato `10.xxxx/identificador`.
-- **Cursos.** Cadastre os registros em `certifications` com nome, instituição, carga horária em horas, data de conclusão, categoria e competências. Para anexar um PDF, coloque-o em `public/certificados/` e informe o caminho relativo `certificados/nome-do-arquivo.pdf` no campo `certificate`. Uma URL HTTPS também é aceita.
+- **Cursos.** Cadastre os registros em `courses` no módulo de formação complementar, com nome, instituição, carga horária em horas, data de conclusão, categoria e competências. Para anexar um PDF autorizado para divulgação, coloque-o em `public/certificados/` e informe o caminho relativo `certificados/nome-do-arquivo.pdf` no campo `certificate`. Uma URL HTTPS também é aceita.
+- **Atuação acadêmica.** Cadastre coorientações, projetos institucionais, apresentações e eventos nos grupos de `activities`. Quando o mesmo evento tiver mais de um comprovante, mantenha os papéis no mesmo registro.
 
 Edite `name`, `hero` e `about` para alterar o perfil. Preencha `contact.email` apenas com um endereço destinado à divulgação. Ele será exibido como um link `mailto:`. Informe as URLs completas em `contact.github` e `contact.linkedin`, e cadastre outros canais públicos em `contact.other`.
 

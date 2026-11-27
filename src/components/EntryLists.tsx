@@ -67,14 +67,18 @@ export function ProjectList({ projects }: { projects: readonly Project[] }) {
   )
 }
 
-export function RecordList({ records, timeline = false }: { records: readonly RecordEntry[]; timeline?: boolean }) {
+export function RecordList({ records, timeline = false, titleLevel: Title = 'h3' }: {
+  records: readonly RecordEntry[]
+  timeline?: boolean
+  titleLevel?: 'h3' | 'h4'
+}) {
   return (
     <ol className={timeline ? 'record-list timeline' : 'record-list'} role="list">
       {records.map((entry) => (
         <li key={entry.id} data-reveal={timeline ? 'timeline' : undefined}>
           {entry.period && <p className="entry-meta">{entry.period}</p>}
           <div>
-            <h3>{entry.title}</h3>
+            <Title>{entry.title}</Title>
             {(entry.organization || entry.type) && <p className="entry-meta">{[entry.organization, entry.type].filter(Boolean).join(' · ')}</p>}
             {entry.byline && <p className="entry-byline">{entry.byline}</p>}
             {entry.description && <p>{entry.description}</p>}
@@ -106,15 +110,30 @@ export function PublicationList({ publications }: { publications: readonly Publi
 }
 
 export function CourseList({ courses }: { courses: readonly Course[] }) {
-  return (
-    <RecordList records={courses.map((course) => ({
+  const categories = new Map<string, RecordEntry[]>()
+  for (const course of courses) {
+    const category = course.category ?? 'Formação complementar'
+    const entries = categories.get(category) ?? []
+    entries.push({
       id: course.id,
       title: course.name,
       organization: course.institution,
       period: course.completionDate,
-      type: [course.category, course.workloadHours == null ? '' : `${course.workloadHours} h`].filter(Boolean).join(' · '),
+      type: course.workloadHours == null ? undefined : `${course.workloadHours} h`,
       tags: course.skills,
       links: course.certificate ? [{ label: 'Ver certificado', url: course.certificate }] : [],
-    }))} />
+    })
+    categories.set(category, entries)
+  }
+
+  return (
+    <div className="catalogue">
+      {Array.from(categories, ([category, entries]) => (
+        <div key={category} className="catalogue-group">
+          <h3>{category}</h3>
+          <RecordList records={entries} titleLevel="h4" />
+        </div>
+      ))}
+    </div>
   )
 }

@@ -1,3 +1,5 @@
+import { activities, courses } from './formacao-complementar'
+
 export interface PortfolioLink {
   label: string
   url: string
@@ -58,6 +60,12 @@ export interface RecordEntry {
   links?: readonly PortfolioLink[]
 }
 
+export interface ActivityGroup {
+  id: string
+  title: string
+  entries: readonly RecordEntry[]
+}
+
 export interface Publication {
   id: string
   title: string
@@ -104,6 +112,7 @@ interface Portfolio {
   experience: readonly RecordEntry[]
   education: readonly RecordEntry[]
   research: { description: string; publications: readonly Publication[] }
+  academicActivities: readonly ActivityGroup[]
   certifications: readonly Course[]
   skills: readonly FocusArea[]
   contact: Contacts
@@ -287,6 +296,8 @@ export const portfolio: Portfolio = {
       title: 'Segurança de Redes de Computadores',
       organization: 'Faculdade IGUAÇU',
       type: 'Especialização',
+      period: 'Agosto de 2025 a julho de 2026',
+      description: 'Carga horária de 700 horas-aula.',
     },
     {
       id: 'iguacu-tecnologias-digitais',
@@ -342,7 +353,8 @@ export const portfolio: Portfolio = {
       },
     ],
   },
-  certifications: [],
+  academicActivities: activities,
+  certifications: courses,
   skills: [
     { title: 'Desenvolvimento', topics: ['Flutter, Dart e SQLite', 'HTML, CSS e JavaScript', 'Google Apps Script e Google Sheets', 'Python e Pygame'] },
     { title: 'Pesquisa', topics: ['Computação Aplicada', 'Desenvolvimento de recursos didáticos acessíveis'] },

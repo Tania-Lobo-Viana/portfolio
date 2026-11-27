@@ -8,6 +8,7 @@ const links = [
   { id: 'projetos', label: 'Projetos', visible: portfolio.projects.length > 0 },
   { id: 'experiencia', label: 'Trajetória', visible: portfolio.experience.length > 0 },
   { id: 'pesquisa', label: 'Pesquisa', visible: Boolean(portfolio.research.description || portfolio.research.publications.length) },
+  { id: 'certificacoes', label: 'Cursos', visible: portfolio.certifications.length > 0 },
 ].filter(({ visible }) => visible !== false)
 
 const sectionIds = contactLinks.length ? [...links.map(({ id }) => id), 'contato'] : links.map(({ id }) => id)

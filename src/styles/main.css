@@ -195,6 +195,20 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
 .resource-links a { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px; color: var(--wine); font-size: 0.87rem; font-weight: 800; overflow-wrap: anywhere; }
 .resource-links a svg { flex: none; }
 .record-list:not(.timeline) > li > .entry-meta { margin-bottom: 0.3rem; }
+.catalogue { display: grid; gap: clamp(1.75rem, 4vw, 3rem); }
+.catalogue-group > h3 {
+  margin-bottom: 0.65rem;
+  color: var(--wine);
+  font: 800 0.78rem/1.45 var(--sans);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.catalogue-group .record-list > li { padding-block: 0.85rem; }
+.catalogue-group .record-list h4 {
+  margin: 0;
+  font: 400 clamp(1.6rem, 2.3vw, 2.05rem)/1.1 var(--serif);
+}
+.catalogue-group .record-list h4 + p { margin-top: 0.3rem; }
 .timeline { border-left: 1px solid var(--sand); padding-left: 1.25rem; }
 .timeline > li { display: grid; gap: 0.35rem; position: relative; }
 .timeline > li::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--wine); position: absolute; left: -1.25rem; top: 1.6rem; transform: translateX(-55%); }

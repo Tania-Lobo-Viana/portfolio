@@ -3,7 +3,7 @@
 ## Estrutura e edição
 
 - Faça mudanças pontuais no projeto React, TypeScript e Vite. A página inicial usa `index.html` e os estudos abrem em `estudo.html?projeto=<id>`.
-- Edite conteúdo em `src/data/portfolio.ts`. Use IDs estáveis e mantenha rascunhos fora das coleções de exibição até serem confirmados.
+- Edite conteúdo em `src/data/portfolio.ts` e use `src/data/formacao-complementar.ts` para cursos e atividades acadêmicas. Use IDs estáveis e mantenha rascunhos fora das coleções de exibição até serem confirmados.
 - Reaproveite os componentes e os estilos existentes. Preserve a composição editorial, a paleta marfim, grafite, vinho e areia, Instrument Serif nos títulos e Manrope nos elementos de leitura e navegação.
 - Mantenha os caminhos de navegação e os arquivos locais compatíveis com `base: './'`. As imagens importadas de `src/assets/` passam pelo Vite. Para arquivos em `public/`, informe caminhos relativos nos dados, como `projetos/captura.webp`.
 - Mantenha o contato configurável e use `mailto:` quando houver um endereço público autorizado. O projeto é estático.

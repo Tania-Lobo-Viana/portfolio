@@ -49,7 +49,7 @@ const records = [
 ]
 
 export function Background() {
-  const { research, certifications } = portfolio
+  const { research, academicActivities, certifications } = portfolio
   return (
     <>
       {records.filter(({ entries }) => entries.length > 0).map(({ id, label, title, entries }) => (
@@ -62,6 +62,19 @@ export function Background() {
           title={research.publications.length ? 'Pesquisa e publicações' : 'Pesquisa'}>
           {research.description && <p>{research.description}</p>}
           {research.publications.length > 0 && <PublicationList publications={research.publications} />}
+          {academicActivities.length > 0 && <ResourceLinks links={[{ label: 'Ver projetos e atividades acadêmicas', url: '#atividades-academicas' }]} />}
+        </EditorialSection>
+      )}
+      {academicActivities.length > 0 && (
+        <EditorialSection id="atividades-academicas" label="Projetos e eventos" title="Atuação acadêmica">
+          <div className="catalogue">
+            {academicActivities.map(({ id, title, entries }) => (
+              <div className="catalogue-group" key={id}>
+                <h3>{title}</h3>
+                <RecordList records={entries} titleLevel="h4" />
+              </div>
+            ))}
+          </div>
         </EditorialSection>
       )}
       {certifications.length > 0 && (
